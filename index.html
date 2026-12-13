@@ -483,6 +483,10 @@
       gap: clamp(2.75rem, 5vw, 4.5rem); align-items: center;
     }
     .testimonial-copy { text-align: left; }
+    .section-testimonial--alt { background: var(--cream); padding-top: 0; }
+    .section-testimonial--alt .testimonial-grid { grid-template-columns: 1.15fr 1fr; border-top: 1px solid var(--sage-muted); padding-top: clamp(3.5rem, 7vw, 5rem); }
+    .section-testimonial--alt .testimonial-media { order: -1; }
+    .vt-video::cue { background: rgba(20,20,18,0.72); color: #fff; font-family: var(--font-body, inherit); }
     .testimonial-mark {
       font-family: var(--font-display); font-size: 5rem; line-height: 1;
       color: var(--golden); opacity: 0.5; display: block; height: 2.6rem; margin-bottom: 0.6rem;
@@ -526,6 +530,8 @@
     }
     @media (max-width: 900px) {
       .testimonial-grid { grid-template-columns: 1fr; gap: 2.75rem; }
+      .section-testimonial--alt .testimonial-grid { grid-template-columns: 1fr; }
+      .section-testimonial--alt .testimonial-media { order: 0; }
       .testimonial-copy { text-align: center; }
       .testimonial-quote { max-width: 34ch; margin-left: auto; margin-right: auto; }
     }
@@ -2011,6 +2017,64 @@
       <p class="outcomes-closing">New connections, new confidence, new dinner parties. The simple habit that changes the trajectory of your life.</p>
     </div>
   </section>
+
+  <!-- TESTIMONIAL: MASSIMO -->
+  <section class="section-testimonial section-testimonial--alt">
+    <div class="container testimonial-grid">
+      <div class="testimonial-copy">
+        <span class="testimonial-mark" aria-hidden="true">&ldquo;</span>
+        <blockquote class="testimonial-quote">You can't put a price tag on joy, but <span class="testimonial-emph">you can invest in doing the things that make you happy</span>.</blockquote>
+        <div class="testimonial-attr">
+          <img class="testimonial-photo" src="massimo.webp" alt="Massimo" width="60" height="60" loading="lazy">
+          <div class="testimonial-id">
+            <p class="testimonial-name">Massimo</p>
+            <p class="testimonial-cred">Arborist &amp; printmaker</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-media">
+        <div class="vt-card" id="mtCard">
+          <video class="vt-video" id="mtVideo" poster="massimo-testimonial-poster.jpg" muted loop playsinline preload="none" aria-label="Massimo cooking squid ink seafood pasta for his party">
+            <source src="massimo-loop.mp4" type="video/mp4">
+          </video>
+          <button class="vt-play" type="button" id="mtPlay" aria-label="Play Massimo's testimonial">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+        </div>
+        <p class="vt-caption">A month with Massimo.</p>
+      </div>
+    </div>
+  </section>
+  <script>
+    (function () {
+      var card = document.getElementById('mtCard');
+      var video = document.getElementById('mtVideo');
+      var play = document.getElementById('mtPlay');
+      if (!card || !video || !play) return;
+      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!calm && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (card.classList.contains('is-playing')) return;
+            if (e.isIntersecting) { video.preload = 'auto'; video.play().catch(function () {}); } else { video.pause(); }
+          });
+        }, { threshold: 0.35 });
+        io.observe(card);
+      }
+      play.addEventListener('click', function () {
+        if (io) io.disconnect();
+        card.classList.add('is-playing');
+        video.pause();
+        video.loop = false;
+        video.muted = false;
+        video.removeAttribute('poster');
+        video.innerHTML = '<source src="massimo-testimonial.mp4" type="video/mp4"><track kind="captions" src="massimo-testimonial.vtt" srclang="en" label="English" default>';
+        video.load();
+        video.setAttribute('controls', '');
+        video.play();
+      });
+    })();
+  </script>
 
   <!-- FAQ -->
   <section id="faq" class="section-faq">
