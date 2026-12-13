@@ -2,10 +2,26 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/coach", "destination": "/", "permanent": true }
+    { "source": "/coach", "destination": "/", "permanent": true },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.foodjazz.club" }],
+      "destination": "https://foodjazz.club/:path*",
+      "permanent": true
+    }
   ],
   "rewrites": [
     { "source": "/r/:name", "destination": "/r?from=:name" },
     { "source": "/refer/:name", "destination": "/refer?name=:name" }
+  ],
+  "headers": [
+    {
+      "source": "/:page(print-.*|flyer.*|deck|cohort|og-image|linkedin|blueprint|hosting-a-dinner-party\\.pdf)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/assets/:path*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, noimageindex" }]
+    }
   ]
 }
