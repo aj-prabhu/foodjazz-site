@@ -1269,13 +1269,21 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "@id": "https://foodjazz.club/#website",
+        "url": "https://foodjazz.club/",
+        "name": "Food Jazz",
+        "publisher": { "@id": "https://foodjazz.club/#business" },
+        "inLanguage": "en-US"
+      },
+      {
         "@type": "Person",
         "@id": "https://foodjazz.club/#akshay",
         "name": "Akshay Prabhu",
         "jobTitle": "Founder, Food Jazz",
         "url": "https://foodjazz.club/",
         "sameAs": [
-          "https://www.linkedin.com/in/akshayprabhu",
+          "https://www.linkedin.com/in/ajprabhu/",
           "https://akshayprabhu.net"
         ],
         "description": "Akshay Prabhu founded Food Jazz after a decade in food. He raised $3M for Foodnome, helped legalize home restaurants in California, and ran Wefunder's food and beverage portfolio. He cooks in Berkeley and teaches in homes across the Bay Area.",
@@ -1287,7 +1295,8 @@
           "Ratio-based cooking",
           "Home cooking habits"
         ],
-        "alumniOf": "University of California, Davis"
+        "alumniOf": "University of California, Davis",
+        "worksFor": { "@id": "https://foodjazz.club/#business" }
       },
       {
         "@type": "LocalBusiness",
@@ -1302,7 +1311,10 @@
         "logo": "https://foodjazz.club/og-image.png",
         "founder": { "@id": "https://foodjazz.club/#akshay" },
         "description": "Food Jazz is a 30-day in-home cooking intensive in the San Francisco Bay Area. Akshay comes to your kitchen once a week, audits your space, stocks your pantry around your taste, and runs daily cooking assignments so you build the skill. By the end you can cook what you want without looking up a recipe. Built for people who order Factor or DoorDash most nights and want to cook instead.",
-        "priceRange": "$500 - $2500",
+        "priceRange": "Free kitchen walkthrough; $2,500 program",
+        "sameAs": [
+          "https://nextdoor.com/page/food-jazz-berkeley-ca"
+        ],
         "areaServed": [
           { "@type": "City", "name": "San Francisco" },
           { "@type": "City", "name": "Berkeley" },
@@ -1357,18 +1369,24 @@
           "audienceType": "People who order meal kits or delivery most nights and want to learn to cook"
         },
         "description": "Private 1-on-1 in-home cooking coaching across the San Francisco Bay Area. Four weekly in-home sessions plus a Week 0 kitchen audit, a personalized pantry stocking plan, daily cooking assignments, and a post-program dinner party. Teaches ratios, active tasting, and the patterns that let you cook intuitively, without recipes. Bay Area only. By appointment.",
-        "offers": {
-          "@type": "Offer",
-          "priceCurrency": "USD",
-          "priceSpecification": {
-            "@type": "PriceSpecification",
-            "minPrice": "500",
-            "maxPrice": "2500",
-            "priceCurrency": "USD"
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "30-day private in-home cooking coaching",
+            "price": "2500",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/LimitedAvailability",
+            "url": "https://foodjazz.club/"
           },
-          "availability": "https://schema.org/LimitedAvailability",
-          "url": "https://foodjazz.club/"
-        },
+          {
+            "@type": "Offer",
+            "name": "Free 30-minute video kitchen walkthrough",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/LimitedAvailability",
+            "url": "https://zcal.co/i/utLPg0va"
+          }
+        ],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "Services",
@@ -1446,7 +1464,7 @@
             "name": "Where do you operate?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "San Francisco Bay Area only, in-home. That covers SF, Berkeley, Oakland, Alameda, Marin, and most cities within about 30 miles of Berkeley. The 1-on-1 is Bay Area only for now. An online cohort is coming."
+              "text": "San Francisco Bay Area only, in-home. That covers SF, Berkeley, Oakland, Alameda, Marin, and most cities within about 30 miles of Berkeley."
             }
           },
           {

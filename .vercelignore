@@ -1,0 +1,6 @@
+# Internal notes and client-specific files: kept in git, never deployed.
+docs/
+.impeccable.md
+assets/signature*.png
+print-welcome.html
+print-welcome.pdf
