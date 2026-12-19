@@ -1376,6 +1376,22 @@
       },
       {
         "@type": "Service",
+        "@id": "https://foodjazz.club/#walkthrough",
+        "name": "Free 30-minute video kitchen walkthrough",
+        "serviceType": "Kitchen walkthrough",
+        "provider": { "@id": "https://foodjazz.club/#business" },
+        "areaServed": { "@type": "AdministrativeArea", "name": "San Francisco Bay Area" },
+        "description": "A free 30-minute video call. You walk Akshay around your kitchen and he sends back a short plan for what to stock, what to swap and what to move. It is the first step before the 30-day program.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/LimitedAvailability",
+          "url": "https://zcal.co/i/utLPg0va"
+        }
+      },
+      {
+        "@type": "Service",
         "@id": "https://foodjazz.club/#coaching",
         "name": "Private 1-on-1 In-Home Cooking Coaching (30-Day Intensive)",
         "alternateName": [
@@ -1402,24 +1418,14 @@
           "audienceType": "People who order meal kits or delivery most nights and want to learn to cook"
         },
         "description": "Private 1-on-1 in-home cooking coaching across the San Francisco Bay Area. Four weekly in-home sessions plus a Week 0 kitchen audit, a personalized pantry stocking plan, daily cooking assignments, and a post-program dinner party. Teaches ratios, active tasting, and the patterns that let you cook intuitively, without recipes. Bay Area only. By appointment.",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "30-day private in-home cooking coaching",
-            "price": "2500",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/LimitedAvailability",
-            "url": "https://foodjazz.club/"
-          },
-          {
-            "@type": "Offer",
-            "name": "Free 30-minute video kitchen walkthrough",
-            "price": "0",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/LimitedAvailability",
-            "url": "https://zcal.co/i/utLPg0va"
-          }
-        ],
+        "offers": {
+          "@type": "Offer",
+          "name": "30-day private in-home cooking coaching",
+          "price": "2500",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/LimitedAvailability",
+          "url": "https://foodjazz.club/"
+        },
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "Services",
