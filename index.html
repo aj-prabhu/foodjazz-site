@@ -513,10 +513,8 @@
     .proof-kicker strong { color: var(--charcoal); font-weight: 600; }
     .section-testimonial--alt { background: var(--cream); }
     .section-testimonial--alt .testimonial-media { order: -1; }
-    .testimonial-mark {
-      font-family: var(--font-display); font-size: 5rem; line-height: 1;
-      color: var(--golden); opacity: 0.5; display: block; height: 2.6rem; margin-bottom: 0.6rem;
-    }
+    .testimonial-quote { text-indent: -0.5em; }
+    .testimonial-quote .q { color: var(--golden); font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 1.08em; line-height: 0; }
     .testimonial-quote {
       font-size: clamp(1.5rem, 3vw, 2.2rem);
       font-weight: 400; line-height: 1.4; letter-spacing: -0.01em;
@@ -560,6 +558,7 @@
       .section-testimonial--alt .testimonial-media { order: 0; }
       .testimonial-copy { text-align: center; }
       .testimonial-quote { max-width: 34ch; margin-left: auto; margin-right: auto; }
+      .testimonial-quote { text-indent: 0; }
     }
 
     /* ===== PROBLEM ===== */
@@ -1618,8 +1617,7 @@
     <p class="container proof-kicker">Before Food Jazz, I set up <strong>250+ home kitchens</strong> to run like real restaurants.</p>
     <div class="container testimonial-grid">
       <div class="testimonial-copy">
-        <span class="testimonial-mark" aria-hidden="true">&ldquo;</span>
-        <blockquote class="testimonial-quote">My friends would say I was <span class="testimonial-emph">a Michelin-star chef</span>. Which is crazy.</blockquote>
+        <blockquote class="testimonial-quote"><span class="q q-open" aria-hidden="true">&ldquo;</span>My friends would say I was <span class="testimonial-emph">a Michelin-star chef</span>. Which is crazy.<span class="q" aria-hidden="true">&rdquo;</span></blockquote>
         <div class="testimonial-attr">
           <img class="testimonial-photo" src="davis-clute.webp" alt="Davis Clute" width="60" height="60" loading="lazy">
           <div class="testimonial-id">
@@ -1721,8 +1719,7 @@
   <section class="section-testimonial section-testimonial--alt">
     <div class="container testimonial-grid">
       <div class="testimonial-copy">
-        <span class="testimonial-mark" aria-hidden="true">&ldquo;</span>
-        <blockquote class="testimonial-quote">You can't put a price tag on joy, but <span class="testimonial-emph">you can invest in doing the things that make you happy</span>.</blockquote>
+        <blockquote class="testimonial-quote"><span class="q q-open" aria-hidden="true">&ldquo;</span>You can&rsquo;t put a price tag on joy, but <span class="testimonial-emph">you can invest in doing the things that make you happy</span>.<span class="q" aria-hidden="true">&rdquo;</span></blockquote>
         <div class="testimonial-attr">
           <img class="testimonial-photo" src="massimo.webp" alt="Massimo" width="60" height="60" loading="lazy">
           <div class="testimonial-id">
